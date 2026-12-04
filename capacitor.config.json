@@ -1,0 +1,23 @@
+{
+  "appId": "com.ali.aihub.mobile",
+  "appName": "بوابة الذكاء الموحدة",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "claude.ai",
+      "*.claude.ai",
+      "gemini.google.com",
+      "accounts.google.com",
+      "chatgpt.com",
+      "*.chatgpt.com",
+      "chat.deepseek.com",
+      "www.perplexity.ai",
+      "copilot.microsoft.com"
+    ]
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true
+  }
+}
