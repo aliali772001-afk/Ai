@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b0f19" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <title>بوابة الذكاء الاصطناعي الموحدة</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+    :root {
+      --bg: #0b0f19;
+      --panel: #111827;
+      --card: #1e293b;
+      --border: #2d3748;
+      --indigo: #6366f1;
+      --gold: #f59e0b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+    }
+    html, body {
+      height: 100dvh;
+      background: var(--bg);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
+      overflow: hidden;
+    }
+    .app {
+      display: flex;
+      flex-direction: column;
+      height: 100dvh;
+      padding-top: env(safe-area-inset-top);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    .header {
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      padding: 8px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .logo {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: linear-gradient(135deg, var(--indigo), var(--gold));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 13px;
+      color: #fff;
+    }
+    .brand h1 {
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .brand span {
+      font-size: 10px;
+      color: var(--gold);
+      display: block;
+    }
+    .account-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    select {
+      flex: 1;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 8px 10px;
+      font-size: 12px;
+      font-weight: 700;
+      outline: none;
+    }
+    .btn {
+      border: none;
+      border-radius: 9px;
+      padding: 8px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-indigo { background: var(--indigo); color: #fff; }
+    .btn-gold { background: var(--gold); color: #0b0f19; }
+    .btn-dark { background: var(--card); color: var(--text); border: 1px solid var(--border); }
+
+    .viewport {
+      flex: 1;
+      position: relative;
+      background: #fff;
+      overflow: hidden;
+    }
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .bottom-dock {
+      background: var(--panel);
+      border-top: 1px solid var(--border);
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .dock-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 6px;
+    }
+    .status-strip {
+      font-size: 11px;
+      color: var(--muted);
+      text-align: center;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 9999;
+    }
+    .modal.open { display: flex; }
+    .modal-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .modal-card h3 { font-size: 14px; color: var(--gold); }
+    .modal-card p { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .modal-card textarea {
+      width: 100%;
+      height: 160px;
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px;
+      font-size: 12px;
+      resize: none;
+    }
+    .modal-btns {
+      display: flex;
+      gap: 8px;
+      justify-content: flex-end;
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <div class="brand">
+          <div class="logo">AI</div>
+          <div>
+            <h1>بوابة الذكاء الاصطناعي (للهاتف)</h1>
+            <span id="sessionSubtitle">حسابات متعددة + نقل الملفات بين الجلسات</span>
+          </div>
+        </div>
+        <button id="openExternalBtn" class="btn btn-dark">فتح خارجي ↗</button>
+      </div>
+
+      <div class="account-bar">
+        <select id="accountSelect">
+          <option value="claude1">Claude — الحساب الأول</option>
+          <option value="claude2">Claude — الحساب الثاني (استكمال)</option>
+          <option value="gemini1">Gemini — Google</option>
+          <option value="chatgpt1">ChatGPT — OpenAI</option>
+          <option value="deepseek1">DeepSeek</option>
+          <option value="perplexity1">Perplexity AI</option>
+        </select>
+        <button id="reloadBtn" class="btn btn-dark">↻</button>
+      </div>
+    </header>
+
+    <main class="viewport">
+      <iframe id="aiFrame" src="https://claude.ai/new" allow="clipboard-read; clipboard-write; microphone"></iframe>
+    </main>
+
+    <footer class="bottom-dock">
+      <div class="dock-actions">
+        <button id="saveSessionBtn" class="btn btn-indigo">📦 حفظ الملفات والجلسة</button>
+        <button id="continueSessionBtn" class="btn btn-gold">⚡ إكمال في الحساب 2</button>
+        <button id="viewPackageBtn" class="btn btn-dark">📋 عرض/تعديل المنقول</button>
+      </div>
+      <div id="statusStrip" class="status-strip">اختر الحساب من القائمة وسجّل الدخول بحسابك الرسمي</div>
+    </footer>
+  </div>
+
+  <div id="handoffModal" class="modal">
+    <div class="modal-card">
+      <h3>حزمة نقل الجلسة والملفات (Claude Handoff)</h3>
+      <p>يتم تضمين آخر الرسائل والأكواد وملفات Artifacts هنا لإرسالها لحساب Claude الثاني دون فقدان أي جزء:</p>
+      <textarea id="handoffTextarea" placeholder="الصق هنا آخر رد أو كود من الحساب الأول إذا أردت إضافته يدوياً، أو اضغط حفظ الجلسة..."></textarea>
+      <div class="modal-btns">
+        <button id="closeModalBtn" class="btn btn-dark">إغلاق</button>
+        <button id="copyAndSwitchBtn" class="btn btn-gold">نسخ والانتقال للحساب 2 ⇄</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
